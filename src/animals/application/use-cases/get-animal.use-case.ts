@@ -1,7 +1,7 @@
+import { Inject } from '@nestjs/common';
 import { AnimalId } from '../../domain/value-objects/animal-id.vo';
 import { Animal } from '../../domain/entities/animal.entity';
 import type { IAnimalRepository } from '../../domain/repositories/animal.repository.interface';
-import { Inject } from '@nestjs/common';
 
 export class GetAnimalUseCase {
   constructor(

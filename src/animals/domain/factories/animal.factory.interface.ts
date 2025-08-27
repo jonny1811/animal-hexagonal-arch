@@ -10,6 +10,14 @@ export interface CreateAnimalDto {
   weight?: number;
 }
 
+export interface UpdateAnimalDto {
+  name?: string;
+  age?: number;
+  breed?: string;
+  color?: string;
+  weight?: number;
+}
+
 export interface IAnimalFactory {
   createAnimal(dto: CreateAnimalDto): Animal;
 }

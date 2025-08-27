@@ -6,7 +6,6 @@ export class CreateAnimalRequestDto {
   type!: AnimalType;
 
   @IsString()
-  @IsString()
   name!: string;
 
   @IsNumber()

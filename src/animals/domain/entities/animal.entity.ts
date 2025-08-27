@@ -8,7 +8,7 @@ export abstract class Animal {
     protected id: AnimalId,
     protected name: AnimalName,
     protected age: Age,
-    protected type: AnimalType,
+    protected type: AnimalType
   ) {}
 
   getId(): AnimalId {
@@ -27,8 +27,13 @@ export abstract class Animal {
     return this.type;
   }
 
-  abstract makeSound(): string;
-  abstract getSpecialAttribute(): string;
+  abstract emitSound(): string;
+  abstract getAttributes(): Record<string, any>;
+
+  // Método público para obtener el sonido
+  makeSound(): string {
+    return this.emitSound();
+  }
 
   toJSON() {
     return {
@@ -36,8 +41,8 @@ export abstract class Animal {
       name: this.name.getValue(),
       age: this.age.getValue(),
       type: this.type,
-      sound: this.makeSound(),
-      specialAttribute: this.getSpecialAttribute(),
+      sound: this.emitSound(),
+      attributes: this.getAttributes()
     };
   }
 }

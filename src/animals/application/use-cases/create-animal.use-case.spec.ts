@@ -21,6 +21,7 @@ describe('CreateAnimalUseCase', () => {
       findById: jest.fn(),
       findAll: jest.fn(),
       findByType: jest.fn(),
+      update: jest.fn(),
       delete: jest.fn(),
     };
 

@@ -17,12 +17,23 @@ export class Dog extends Animal {
     }
   }
 
-  makeSound(): string {
+  emitSound(): string {
     return 'Woof!';
   }
 
-  getSpecialAttribute(): string {
-    return `Breed: ${this.breed}`;
+  getAttributes(): Record<string, any> {
+    return {
+      breed: this.breed,
+      energyLevel: 'High',
+      loyalty: 'Very High',
+    };
+  }
+
+  updateBreed(newBreed: string): void {
+    if (!newBreed || newBreed.trim().length === 0) {
+      throw new Error('Dog breed cannot be empty');
+    }
+    this.breed = newBreed;
   }
 
   getBreed(): string {

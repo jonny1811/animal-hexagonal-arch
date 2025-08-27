@@ -7,6 +7,7 @@ import { GetAnimalsByTypeUseCase } from './application/use-cases/get-animals-by-
 import { DeleteAnimalUseCase } from './application/use-cases/delete-animal.use-case';
 import { InMemoryAnimalRepository } from './infrastructure/repositories/in-memory-animal.repository';
 import { AnimalFactory } from './infrastructure/factories/animal.factory';
+import { UpdateAnimalUseCase } from './application/use-cases/update-animal.use-case';
 
 @Module({
   controllers: [AnimalsController],
@@ -15,6 +16,7 @@ import { AnimalFactory } from './infrastructure/factories/animal.factory';
     GetAnimalUseCase,
     GetAllAnimalsUseCase,
     GetAnimalsByTypeUseCase,
+    UpdateAnimalUseCase,
     DeleteAnimalUseCase,
     {
       provide: 'IAnimalRepository',
