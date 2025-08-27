@@ -1,47 +1,29 @@
 import { Module } from '@nestjs/common';
-import { AnimalsService } from './animals.service';
-import { AnimalsController } from './animals.controller';
-import { SequelizeModule } from '@nestjs/sequelize';
-import { AnimalModel } from './entities/animal.model';
-import { HttpModule } from '@nestjs/axios';
-import { AnimalGatewaySequelize } from './gateways/animal-gateway-sequelize';
-import { AnimalGatewayHttp } from './gateways/animal-gateway-http';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import { BullModule } from '@nestjs/bull';
-import { CreateAnimalInCrmJob } from './jobs/create-animal-in-crm.job';
-import { PublishAnimalCreatedListener } from './listeners/publish-animal-created.listener';
+import { AnimalsController } from './presentation/controllers/animal.controller';
+import { CreateAnimalUseCase } from './application/use-cases/create-animal.use-case';
+import { GetAnimalUseCase } from './application/use-cases/get-animal.use-case';
+import { GetAllAnimalsUseCase } from './application/use-cases/get-all-animals.use-case';
+import { GetAnimalsByTypeUseCase } from './application/use-cases/get-animals-by-type.use-case';
+import { DeleteAnimalUseCase } from './application/use-cases/delete-animal.use-case';
+import { InMemoryAnimalRepository } from './infrastructure/repositories/in-memory-animal.repository';
+import { AnimalFactory } from './infrastructure/factories/animal.factory';
 
 @Module({
-  imports: [
-    SequelizeModule.forFeature([AnimalModel]),
-    HttpModule.register({
-      baseURL: 'http://localhost:8000',
-    }),
-    BullModule.registerQueue({
-      name: 'default',
-      defaultJobOptions: { attempts: 1 },
-    }),
-  ],
   controllers: [AnimalsController],
   providers: [
-    AnimalsService,
-    AnimalGatewaySequelize,
-    AnimalGatewayHttp,
-    // CreateAnimalInCrmListener,
-    PublishAnimalCreatedListener,
-    CreateAnimalInCrmJob,
+    CreateAnimalUseCase,
+    GetAnimalUseCase,
+    GetAllAnimalsUseCase,
+    GetAnimalsByTypeUseCase,
+    DeleteAnimalUseCase,
     {
-      provide: 'AnimalPersistenceGateway',
-      useExisting: AnimalGatewaySequelize,
+      provide: 'IAnimalRepository',
+      useClass: InMemoryAnimalRepository,
     },
     {
-      provide: 'AnimalIntegrationGateway',
-      useExisting: AnimalGatewayHttp,
+      provide: 'IAnimalFactory',
+      useClass: AnimalFactory,
     },
-    {
-      provide: 'EventEmitter',
-      useExisting: EventEmitter2,
-    }
   ],
 })
 export class AnimalsModule {}

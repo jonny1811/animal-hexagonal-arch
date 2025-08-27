@@ -1,11 +1,10 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AnimalsModule } from './animals/animals.module';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { AnimalModel } from './animals/entities/animal.model';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { BullModule } from '@nestjs/bull';
+import { AnimalsModule } from './animals/animals.module';
 
 @Module({
   imports: [
@@ -15,7 +14,7 @@ import { BullModule } from '@nestjs/bull';
       dialect: 'sqlite',
       host: ':memory:',
       autoLoadModels: true,
-      models: [AnimalModel],
+      models: [],
     }),
     BullModule.forRoot({
       redis: {

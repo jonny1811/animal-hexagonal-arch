@@ -1,26 +1,31 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { AnimalsService } from './animals.service';
 import { AnimalGatewayInMemory } from './gateways/animal-gateway-in-memory';
-import { of } from 'rxjs';
+import { AnimalCreatedEvent } from './events/animal-created.event';
 
 describe('AnimalsService', () => {
   let service: AnimalsService;
   let animalPersistenceGateway: AnimalGatewayInMemory;
   let animalIntegrationGateway: AnimalGatewayInMemory;
+  const eventEmitterMock = {
+    emit: jest.fn(),
+  };
 
   beforeEach(() => {
     animalPersistenceGateway = new AnimalGatewayInMemory();
     animalIntegrationGateway = new AnimalGatewayInMemory();
     service = new AnimalsService(
       animalPersistenceGateway,
-      animalIntegrationGateway,
+      eventEmitterMock as any,
     );
   });
 
   it('Debe crear una animal', async () => {
     const animal = await service.create({ name: 'animal' });
     expect(animalPersistenceGateway.items).toEqual([animal]);
-    expect(animalIntegrationGateway.items).toEqual([animal]);
+    expect(eventEmitterMock.emit).toHaveBeenCalledWith(
+      'animal.created', 
+      new AnimalCreatedEvent(animal),
+    );
   });
   // let service: AnimalsService;
 
