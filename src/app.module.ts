@@ -1,14 +1,16 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { BullModule } from '@nestjs/bull';
 import { AnimalsModule } from './animals/animals.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
     AnimalsModule,
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     EventEmitterModule.forRoot(),
     SequelizeModule.forRoot({
       dialect: 'sqlite',
@@ -23,7 +25,5 @@ import { AnimalsModule } from './animals/animals.module';
       },
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}

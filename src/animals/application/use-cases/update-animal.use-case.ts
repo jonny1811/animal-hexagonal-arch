@@ -1,4 +1,4 @@
-import { Inject } from '@nestjs/common';
+import { Inject, Logger } from '@nestjs/common';
 import { UpdateAnimalDto } from '../../../animals/domain/factories/animal.factory.interface';
 import { Animal } from '../../../animals/domain/entities/animal.entity';
 import { Cat } from '../../../animals/domain/entities/cat.entity';
@@ -10,6 +10,8 @@ import { AnimalId } from '../../../animals/domain/value-objects/animal-id.vo';
 import { AnimalName } from '../../../animals/domain/value-objects/animal-name.vo';
 
 export class UpdateAnimalUseCase {
+  private readonly logger = new Logger(UpdateAnimalUseCase.name);
+
   constructor(
     @Inject('IAnimalRepository')
     private readonly animalRepository: IAnimalRepository,
@@ -20,6 +22,7 @@ export class UpdateAnimalUseCase {
     const animal = await this.animalRepository.findById(animalId);
 
     if (!animal) {
+      this.logger.error('Animal not found');
       throw new Error('Animal not found');
     }
 
@@ -44,6 +47,7 @@ export class UpdateAnimalUseCase {
     }
 
     await this.animalRepository.update(animal);
+    this.logger.log('Update successfully an animal');
     return animal;
   }
 }
